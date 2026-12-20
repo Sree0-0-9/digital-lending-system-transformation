@@ -1,0 +1,29 @@
+@startuml
+title Harbourline | Review handoff | Synthetic design
+actor Officer
+boundary Portal
+control Intake
+database Ledger
+participant Queue
+Officer -> Portal : Submit HL1048
+Portal -> Intake : Submit(id, version)
+Intake -> Intake : Authorise and validate current evidence
+alt No permission or missing evidence
+  Intake -> Ledger : Record reason code
+  Intake --> Portal : Denied or missing fields
+else Eligible
+  Intake -> Ledger : Reserve stable key or reuse known reference
+  alt Already acknowledged
+    Intake --> Portal : Original reference
+  else New or pending
+    Intake -> Queue : Upsert by case + version
+    alt Acknowledgement
+      Queue --> Intake : Reference Q1048
+      Intake -> Ledger : Commit In review + reference
+    else Timed out
+      Intake -> Ledger : Keep Pending, preserve key
+    end
+    Intake --> Portal : Display committed state
+  end
+end
+@enduml

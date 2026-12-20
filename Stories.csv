@@ -1,0 +1,11 @@
+Story ID,Issue Type,Summary,Description,Acceptance criteria,Priority,Requirement,Objective
+US01,Story,Permission check,"As a supervisor, I want to inspect cases without sending them.","Given a viewer, when they submit, then deny and leave the queue unchanged.",High,FR01,BR03
+US02,Story,Consent gate,"As an officer, I need to check consent before referral.","Given no consent, when sent, then show record consent and create no task.",High,FR02,BR01
+US03,Story,Income evidence,"As an officer, I want to request the correct replacement document.","Given an expired PDF, when submitted, then require replacement and block routing.",High,FR03,BR01
+US04,Story,Identity gate,"As an officer, I want to avoid repeated evidence requests.","Given an empty case, when sent, then list all three corrections and keep the queue empty.",High,FR04,BR01
+US05,Story,Acknowledged handoff,"As a reviewer, I want a unique reference to open the correct case.","Given a complete file, when acknowledged, then show In review, Credit operations and Q1048.",High,FR05,BR02
+US06,Story,Duplicate control,"As an officer, I need repeat clicks to return the existing task.","Given Q1048 exists, when sent again, then show Q1048 and keep one task.",High,FR06,BR02
+US07,Story,Queue recovery,"As an officer, I need to recover a timeout without rekeying data.","Given a timeout, when I retry after recovery, then create one task and clear pending.",High,FR07,BR02
+US08,Story,Event history,"As an auditor, I need a history that excludes sensitive evidence.","Given a denial, when the event is inspected, then show the reason without personal details.",High,FR08,BR03
+US09,Story,Response time,"As an officer, I want to correct missing items during a call.","Given 500 checks, when sorted fastest first, then check 475 takes at most 2 seconds.",Medium,FR09,BR04
+US10,Story,Aged exceptions,"As a lead, I want to find stalled referrals before a customer calls.","Given a case pending 15 minutes, when scanned twice, then one alert exists.",High,FR10,BR04

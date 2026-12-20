@@ -1,0 +1,4 @@
+Example ID,Test,Severity,Hypothetical observation,Owner,Action and retest,Simulated state
+D01,T08,High,Two tasks after replay,Engineering,Enforce unique key. Retest T08 and T12.,Open
+D02,T03,Medium,Expired shown as missing,Portal team,Fix mapping. Retest T03 and T18.,Retest
+D03,T15,High,Repeat alerts,Integration,Reuse alert key. Retest T15 and T16.,Open

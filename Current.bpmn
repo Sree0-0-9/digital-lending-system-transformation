@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" targetNamespace="urn:harbourline"><process id="Intake" isExecutable="false">
+<startEvent id="N0" name="Start"/>
+<task id="N1" name="Intake logs email"/>
+<task id="N2" name="Reviewer checks file"/>
+<exclusiveGateway id="N3" name="Complete?"/>
+<task id="N4" name="Rekey into queue"/>
+<endEvent id="N5" name="Review"/>
+<task id="N6" name="Return by email"/>
+<sequenceFlow id="F0" sourceRef="N0" targetRef="N1" name=""/>
+<sequenceFlow id="F1" sourceRef="N1" targetRef="N2" name=""/>
+<sequenceFlow id="F2" sourceRef="N2" targetRef="N3" name=""/>
+<sequenceFlow id="F3" sourceRef="N3" targetRef="N4" name="Yes"/>
+<sequenceFlow id="F4" sourceRef="N4" targetRef="N5" name=""/>
+<sequenceFlow id="F5" sourceRef="N3" targetRef="N6" name="No"/>
+<sequenceFlow id="F6" sourceRef="N6" targetRef="N1" name=""/>
+</process>
+<bpmndi:BPMNDiagram id="Diagram"><bpmndi:BPMNPlane id="Plane" bpmnElement="Intake">
+<bpmndi:BPMNShape id="Shape0" bpmnElement="N0"><dc:Bounds x="33.0" y="103.0" width="34" height="34"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape1" bpmnElement="N1"><dc:Bounds x="136.0" y="86.0" width="138" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape2" bpmnElement="N2"><dc:Bounds x="336.0" y="86.0" width="138" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape3" bpmnElement="N3"><dc:Bounds x="534.0" y="89.0" width="62" height="62"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape4" bpmnElement="N4"><dc:Bounds x="671.0" y="86.0" width="138" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape5" bpmnElement="N5"><dc:Bounds x="898.0" y="103.0" width="34" height="34"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Shape6" bpmnElement="N6"><dc:Bounds x="496.0" y="259.0" width="138" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="Edge0" bpmnElement="F0"><di:waypoint x="67" y="120"/><di:waypoint x="136" y="120"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge1" bpmnElement="F1"><di:waypoint x="274" y="120"/><di:waypoint x="336" y="120"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge2" bpmnElement="F2"><di:waypoint x="474" y="120"/><di:waypoint x="534" y="120"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge3" bpmnElement="F3"><di:waypoint x="596" y="120"/><di:waypoint x="671" y="120"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge4" bpmnElement="F4"><di:waypoint x="809" y="120"/><di:waypoint x="898" y="120"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge5" bpmnElement="F5"><di:waypoint x="565" y="151"/><di:waypoint x="565" y="259"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Edge6" bpmnElement="F6"><di:waypoint x="496" y="293"/><di:waypoint x="205" y="293"/><di:waypoint x="205" y="154"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram></definitions>

@@ -1,0 +1,13 @@
+Scenario,Scope,Result,Task count,State,Event
+T01,Synthetic browser check only,Pass,0,Draft,DENIED
+T02,Synthetic browser check only,Pass,0,Needs evidence,BLOCKED
+T03,Synthetic browser check only,Pass,0,Needs evidence,BLOCKED
+T04,Synthetic browser check only,Pass,0,Needs evidence,BLOCKED
+T05,Synthetic browser check only,Pass,0,Needs evidence,BLOCKED
+T06,Synthetic browser check only,Pass,0,Needs evidence,BLOCKED
+T07,Synthetic browser check only,Pass,1,In review,QUEUED
+T08,Synthetic browser check only,Pass,1,In review,REPLAY
+T09,Synthetic browser check only,Pass,0,Pending handoff,PENDING
+T10,Synthetic browser check only,Pass,1,In review,QUEUED
+T11,Synthetic browser check only,Pass,0,Draft,DENIED
+T18,Synthetic browser check only,Pass,0,Needs evidence,BLOCKED

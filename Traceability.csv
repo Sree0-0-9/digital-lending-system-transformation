@@ -1,0 +1,11 @@
+Business need,Requirement,Capability,Story,Tests,Sample defects
+BR03,FR01,Permission check,US01,"T01, T17",None
+BR01,FR02,Consent gate,US02,T02,None
+BR01,FR03,Income evidence,US03,"T03, T04, T18",D02
+BR01,FR04,Identity gate,US04,"T05, T06",None
+BR02,FR05,Acknowledged handoff,US05,T07,None
+BR02,FR06,Duplicate control,US06,"T08, T12",D01
+BR02,FR07,Queue recovery,US07,"T09, T10",None
+BR03,FR08,Event history,US08,"T11, T13",None
+BR04,FR09,Response time,US09,T14,None
+BR04,FR10,Aged exceptions,US10,"T15, T16",D03

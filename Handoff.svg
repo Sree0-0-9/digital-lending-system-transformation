@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720">
+<title>Harbourline: review handoff sequence</title>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#115749"/></marker></defs>
+<style>text{font:15px 'Segoe UI',sans-serif;fill:#15334a;text-anchor:middle}.box{font-weight:700;fill:white}.line{stroke:#115749;stroke-width:1.8;marker-end:url(#arrow);fill:none}.return{stroke-dasharray:6 4}.tag{text-anchor:start;font-size:13px;font-weight:700;fill:#864222}</style>
+<rect width="1000" height="720" fill="#f4f6f2"/><text x="500" y="40" style="font:26px Georgia">Evidence referral / Interaction sequence</text>
+<path stroke="#7e9b98" stroke-dasharray="6 4" d="M100 95V635M300 95V635M500 95V635M700 95V635M900 95V635"/>
+<path stroke="#133b45" stroke-width="40" d="M26 89H174M226 89H374M426 89H574M626 89H774M826 89H974"/>
+<g class="box"><text class="box" x="100" y="94">Officer</text><text class="box" x="300" y="94">Portal</text><text class="box" x="500" y="94">Intake</text><text class="box" x="700" y="94">Ledger</text><text class="box" x="900" y="94">Queue</text></g>
+<path class="line" d="M100 151H300"/><text x="200" y="143">Submit HL1048</text><path class="line" d="M300 185H500"/><text x="400" y="177">ID + version</text>
+<path class="line" d="M500 202H551V228H500"/><text x="672" y="219">Check access and evidence</text>
+<rect x="170" y="242" width="809" height="390" stroke="#729693" fill="none"/><text class="tag" x="181" y="263">alt [invalid]</text>
+<path class="line" d="M500 274H700"/><text x="600" y="265">Log reason</text>
+<path class="line return" d="M500 308H300"/><text x="400" y="300">Return corrections</text>
+<path stroke="#729693" stroke-dasharray="5 3" d="M170 326H979"/><text class="tag" x="181" y="347">[valid]</text>
+<path class="line" d="M500 361H700"/><text x="600" y="352">Reserve unique key</text>
+<path class="line return" d="M700 398H500"/><text x="600" y="390">Existing or new</text>
+<rect x="443" y="410" width="510" height="166" stroke="#729693" fill="none"/><text class="tag" x="454" y="430">opt [new or pending]</text>
+<path class="line" d="M500 464H900"/><text x="700" y="456">Upsert with stable key</text>
+<path class="line return" d="M900 506H500"/><text x="700" y="496">Reference if acknowledged</text>
+<path class="line" d="M500 558H700"/><text x="675" y="545">Commit reference or keep pending</text>
+<path class="line return" d="M500 608H300"/><text x="400" y="598">Committed status</text>
+<text x="500" y="674">If the key already has a reference, return it without writing another task.</text>
+<text x="500" y="700" style="font-size:12px">SREENATH SUMAN / INDEPENDENT SIMULATION</text></svg>
