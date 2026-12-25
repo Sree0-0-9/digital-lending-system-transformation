@@ -2,6 +2,10 @@
 
 **Sreenath Suman | Independent design study.** Harbourline is fictional. All volumes, timings, defects and targets are illustrative. No employer material, real applicants, interviews or lending approvals.
 
+## Power BI dashboard
+
+[![Power BI: application volumes, losses and conversion at each lending stage for assisted, desktop and mobile applicants](funnel/screenshots/Lending_Funnel.png)](funnel/screenshots/Lending_Funnel.png?raw=true)
+
 ## Start here
 
 **New analysis:** [Application conversion funnel](funnel/README.md). Compare document submission by channel and audit queue timeouts. Open `funnel/Dashboard.html` locally. Later credit decisions and funding are simulated separately from the prototype.

@@ -22,6 +22,10 @@ Python, SQLite, pandas, Power BI and DAX. All amounts are NZD. No employer recor
 
 The gap is the count not reaching this stage in time. Medians include only those reaching it. They do not add to the end to end median.
 
+## Power BI dashboard
+
+[![Power BI: application volumes, losses and conversion at each lending stage for assisted, desktop and mobile applicants](screenshots/Lending_Funnel.png)](screenshots/Lending_Funnel.png?raw=true)
+
 ## Explore
 
 ![Harbourline | Loan application conversion funnel dashboard](Preview.png)

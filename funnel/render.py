@@ -165,6 +165,10 @@ def render(root):
 
 {v['note']}
 
+## Power BI dashboard
+
+[![Power BI: application volumes, losses and conversion at each lending stage for assisted, desktop and mobile applicants](screenshots/Lending_Funnel.png)](screenshots/Lending_Funnel.png?raw=true)
+
 ## Explore
 
 ![{TITLES[i]} dashboard](Preview.png)
