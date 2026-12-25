@@ -4,6 +4,8 @@
 
 ## Start here
 
+**New analysis:** [Application conversion funnel](funnel/README.md). Compare document submission by channel and audit queue timeouts. Open `funnel/Dashboard.html` locally. Later credit decisions and funding are simulated separately from the prototype.
+
 Read the [12 page case study](Lending-Case.pdf) or extract the project and open **Prototype.html** in your browser. Simulate a queue timeout and check that a retry does not create another task.
 
 [Download the complete project (ZIP)](https://github.com/Sree0-0-9/digital-lending-system-transformation/archive/refs/heads/main.zip)

@@ -1,0 +1,11 @@
+DEFINE
+    MEASURE 'Study'[Reached stage] = IF(HASONEVALUE('Study'[stage]), SUM('Study'[cases]))
+    MEASURE 'Study'[Stage gap] = IF(HASONEVALUE('Study'[stage]), SUM('Study'[difference]))
+    MEASURE 'Study'[Step conversion] = IF(HASONEVALUE('Study'[stage]), DIVIDE(SUM('Study'[cases]), SUM('Study'[prior])))
+    MEASURE 'Study'[From start %] = IF(HASONEVALUE('Study'[stage]), DIVIDE(SUM('Study'[cases]), SUM('Study'[starts])))
+EVALUATE
+SUMMARIZECOLUMNS('Study'[stage], 'Study'[channel],
+    "Reached stage", [Reached stage],
+    "Stage gap", [Stage gap],
+    "Step conversion", [Step conversion],
+    "From start %", [From start %])

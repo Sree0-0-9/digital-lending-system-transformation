@@ -1,0 +1,9 @@
+{
+  "number": "04",
+  "title": "Lending funnel",
+  "lens": "Business analysis",
+  "tool": "Event analysis",
+  "prompt": "Where do applications stall before funding?",
+  "kind": "Extension",
+  "author": "Sreenath Suman"
+}

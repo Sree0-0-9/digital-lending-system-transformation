@@ -1,0 +1,504 @@
+{
+  "number": "04",
+  "title": "Lending funnel",
+  "lens": "Business analysis",
+  "tool": "Event analysis",
+  "prompt": "Where do applications stall before funding?",
+  "kind": "Extension",
+  "author": "Sreenath Suman",
+  "headline": "1,183 before upload",
+  "question": "Where do loan applications stop progressing?",
+  "decision": "Test a mobile document checklist before changing credit rules. Measure successful uploads and the share of handoffs that stay pending.",
+  "method": [
+    "Of 6,000 simulated applications, 4,704 have 30 days of follow up by day 120. The other 1,296 are excluded, not counted as failures. Time is measured in UTC minutes.",
+    "SQL takes the earliest valid event per stage, ignores duplicate retries and enforces ordered milestones. Verification includes all evidence gates. Acknowledged means the FR05 queue reference exists, not that credit was approved.",
+    "FR07 and FR10: of 319 timed out handoffs, 264 recovered within the window. The audit counts delays of at least 15 minutes or still open at cutoff. It is not a live alert log.",
+    "Credit decisions, approvals and funding are synthetic downstream events outside the original prototype. No outcome is a real loan decision. Missing events can also mean pending or incomplete tracking."
+  ],
+  "views": [
+    {
+      "label": "All channels",
+      "chart": "Applications reaching each milestone within 30 days",
+      "bars": [
+        [
+          "Started",
+          4704.0,
+          ""
+        ],
+        [
+          "Documents",
+          3521.0,
+          ""
+        ],
+        [
+          "Verified",
+          3131.0,
+          ""
+        ],
+        [
+          "In review",
+          3076.0,
+          ""
+        ],
+        [
+          "Decision",
+          2917.0,
+          ""
+        ],
+        [
+          "Approved",
+          2134.0,
+          ""
+        ],
+        [
+          "Funded",
+          1916.0,
+          ""
+        ]
+      ],
+      "cards": [
+        [
+          "Starts",
+          "4,704"
+        ],
+        [
+          "Funded",
+          "1,916"
+        ],
+        [
+          "Start to funds",
+          "40.7%"
+        ],
+        [
+          "Median to funds",
+          "7.8 days"
+        ]
+      ],
+      "finding": "1,183 starts did not reach document submission and 55 verified cases did not reach review. Separately, 783 decisions were declines, not avoidable customer exits.",
+      "headers": [
+        "Milestone",
+        "Reached",
+        "Step rate",
+        "Gap",
+        "Median step"
+      ],
+      "rows": [
+        [
+          "Started",
+          4704,
+          "Start",
+          0,
+          "N/A"
+        ],
+        [
+          "Documents",
+          3521,
+          "74.9%",
+          1183,
+          "28.9 h"
+        ],
+        [
+          "Verified",
+          3131,
+          "88.9%",
+          390,
+          "6.3 h"
+        ],
+        [
+          "In review",
+          3076,
+          "98.2%",
+          55,
+          "0.0 h"
+        ],
+        [
+          "Decision",
+          2917,
+          "94.8%",
+          159,
+          "61.6 h"
+        ],
+        [
+          "Approved",
+          2134,
+          "73.2%",
+          783,
+          "0.0 h"
+        ],
+        [
+          "Funded",
+          1916,
+          "89.8%",
+          218,
+          "50.4 h"
+        ]
+      ],
+      "note": "The gap is the count not reaching this stage in time. Medians include only those reaching it. They do not add to the end to end median."
+    },
+    {
+      "label": "Mobile",
+      "chart": "Applications reaching each milestone within 30 days",
+      "bars": [
+        [
+          "Started",
+          2253.0,
+          ""
+        ],
+        [
+          "Documents",
+          1483.0,
+          ""
+        ],
+        [
+          "Verified",
+          1308.0,
+          ""
+        ],
+        [
+          "In review",
+          1285.0,
+          ""
+        ],
+        [
+          "Decision",
+          1212.0,
+          ""
+        ],
+        [
+          "Approved",
+          893.0,
+          ""
+        ],
+        [
+          "Funded",
+          803.0,
+          ""
+        ]
+      ],
+      "cards": [
+        [
+          "Starts",
+          "2,253"
+        ],
+        [
+          "Funded",
+          "803"
+        ],
+        [
+          "Start to funds",
+          "35.6%"
+        ],
+        [
+          "Median to funds",
+          "7.8 days"
+        ]
+      ],
+      "finding": "770 starts did not reach document submission and 23 verified cases did not reach review. Separately, 319 decisions were declines, not avoidable customer exits.",
+      "headers": [
+        "Milestone",
+        "Reached",
+        "Step rate",
+        "Gap",
+        "Median step"
+      ],
+      "rows": [
+        [
+          "Started",
+          2253,
+          "Start",
+          0,
+          "N/A"
+        ],
+        [
+          "Documents",
+          1483,
+          "65.8%",
+          770,
+          "29.1 h"
+        ],
+        [
+          "Verified",
+          1308,
+          "88.2%",
+          175,
+          "6.2 h"
+        ],
+        [
+          "In review",
+          1285,
+          "98.2%",
+          23,
+          "0.0 h"
+        ],
+        [
+          "Decision",
+          1212,
+          "94.3%",
+          73,
+          "60.2 h"
+        ],
+        [
+          "Approved",
+          893,
+          "73.7%",
+          319,
+          "0.0 h"
+        ],
+        [
+          "Funded",
+          803,
+          "89.9%",
+          90,
+          "49.5 h"
+        ]
+      ],
+      "note": "The gap is the count not reaching this stage in time. Medians include only those reaching it. They do not add to the end to end median."
+    },
+    {
+      "label": "Desktop",
+      "chart": "Applications reaching each milestone within 30 days",
+      "bars": [
+        [
+          "Started",
+          1646.0,
+          ""
+        ],
+        [
+          "Documents",
+          1371.0,
+          ""
+        ],
+        [
+          "Verified",
+          1216.0,
+          ""
+        ],
+        [
+          "In review",
+          1193.0,
+          ""
+        ],
+        [
+          "Decision",
+          1138.0,
+          ""
+        ],
+        [
+          "Approved",
+          841.0,
+          ""
+        ],
+        [
+          "Funded",
+          754.0,
+          ""
+        ]
+      ],
+      "cards": [
+        [
+          "Starts",
+          "1,646"
+        ],
+        [
+          "Funded",
+          "754"
+        ],
+        [
+          "Start to funds",
+          "45.8%"
+        ],
+        [
+          "Median to funds",
+          "7.6 days"
+        ]
+      ],
+      "finding": "275 starts did not reach document submission and 23 verified cases did not reach review. Separately, 297 decisions were declines, not avoidable customer exits.",
+      "headers": [
+        "Milestone",
+        "Reached",
+        "Step rate",
+        "Gap",
+        "Median step"
+      ],
+      "rows": [
+        [
+          "Started",
+          1646,
+          "Start",
+          0,
+          "N/A"
+        ],
+        [
+          "Documents",
+          1371,
+          "83.3%",
+          275,
+          "28.6 h"
+        ],
+        [
+          "Verified",
+          1216,
+          "88.7%",
+          155,
+          "6.3 h"
+        ],
+        [
+          "In review",
+          1193,
+          "98.1%",
+          23,
+          "0.0 h"
+        ],
+        [
+          "Decision",
+          1138,
+          "95.4%",
+          55,
+          "60.2 h"
+        ],
+        [
+          "Approved",
+          841,
+          "73.9%",
+          297,
+          "0.0 h"
+        ],
+        [
+          "Funded",
+          754,
+          "89.7%",
+          87,
+          "48.8 h"
+        ]
+      ],
+      "note": "The gap is the count not reaching this stage in time. Medians include only those reaching it. They do not add to the end to end median."
+    },
+    {
+      "label": "Assisted",
+      "chart": "Applications reaching each milestone within 30 days",
+      "bars": [
+        [
+          "Started",
+          805.0,
+          ""
+        ],
+        [
+          "Documents",
+          667.0,
+          ""
+        ],
+        [
+          "Verified",
+          607.0,
+          ""
+        ],
+        [
+          "In review",
+          598.0,
+          ""
+        ],
+        [
+          "Decision",
+          567.0,
+          ""
+        ],
+        [
+          "Approved",
+          400.0,
+          ""
+        ],
+        [
+          "Funded",
+          359.0,
+          ""
+        ]
+      ],
+      "cards": [
+        [
+          "Starts",
+          "805"
+        ],
+        [
+          "Funded",
+          "359"
+        ],
+        [
+          "Start to funds",
+          "44.6%"
+        ],
+        [
+          "Median to funds",
+          "8.1 days"
+        ]
+      ],
+      "finding": "138 starts did not reach document submission and 9 verified cases did not reach review. Separately, 167 decisions were declines, not avoidable customer exits.",
+      "headers": [
+        "Milestone",
+        "Reached",
+        "Step rate",
+        "Gap",
+        "Median step"
+      ],
+      "rows": [
+        [
+          "Started",
+          805,
+          "Start",
+          0,
+          "N/A"
+        ],
+        [
+          "Documents",
+          667,
+          "82.9%",
+          138,
+          "28.9 h"
+        ],
+        [
+          "Verified",
+          607,
+          "91.0%",
+          60,
+          "6.5 h"
+        ],
+        [
+          "In review",
+          598,
+          "98.5%",
+          9,
+          "0.0 h"
+        ],
+        [
+          "Decision",
+          567,
+          "94.8%",
+          31,
+          "69.3 h"
+        ],
+        [
+          "Approved",
+          400,
+          "70.5%",
+          167,
+          "0.0 h"
+        ],
+        [
+          "Funded",
+          359,
+          "89.8%",
+          41,
+          "57.1 h"
+        ]
+      ],
+      "note": "The gap is the count not reaching this stage in time. Medians include only those reaching it. They do not add to the end to end median."
+    }
+  ],
+  "axis": "stage",
+  "split": "channel",
+  "metrics": [
+    "cases",
+    "difference",
+    "step_rate",
+    "overall"
+  ]
+}

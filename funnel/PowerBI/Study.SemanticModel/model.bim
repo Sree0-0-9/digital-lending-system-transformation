@@ -1,0 +1,103 @@
+{
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-NZ",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-NZ",
+    "tables": [
+      {
+        "name": "Study",
+        "columns": [
+          {
+            "name": "channel",
+            "dataType": "string",
+            "sourceColumn": "channel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "stage",
+            "dataType": "string",
+            "sourceColumn": "stage",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cases",
+            "dataType": "double",
+            "sourceColumn": "cases",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prior",
+            "dataType": "double",
+            "sourceColumn": "prior",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "difference",
+            "dataType": "double",
+            "sourceColumn": "difference",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "starts",
+            "dataType": "double",
+            "sourceColumn": "starts",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "step_rate",
+            "dataType": "double",
+            "sourceColumn": "step_rate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "overall",
+            "dataType": "double",
+            "sourceColumn": "overall",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Reached stage",
+            "expression": "IF(HASONEVALUE('Study'[stage]), SUM('Study'[cases]))",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Stage gap",
+            "expression": "IF(HASONEVALUE('Study'[stage]), SUM('Study'[difference]))",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Step conversion",
+            "expression": "IF(HASONEVALUE('Study'[stage]), DIVIDE(SUM('Study'[cases]), SUM('Study'[prior])))",
+            "formatString": "0.00%;(0.00%);0.00%"
+          },
+          {
+            "name": "From start %",
+            "expression": "IF(HASONEVALUE('Study'[stage]), DIVIDE(SUM('Study'[cases]), SUM('Study'[starts])))",
+            "formatString": "0.00%;(0.00%);0.00%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Study",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Raw = Binary.Decompress(Binary.FromText(\"ddPNbtswDAfwe5/CD2AEpPgh8jigGLDDTgN2HbJE3YxlSWCn3euPsmLHPTRAHQLxj5L4Vw+/9+dzOfXTbf+r9If9VKb+Og6XsT8OLy9lLOdDqT+Otym+yvXHuL+V/vJWxv3p9PT18nM4lR67b/WNcuxTEmoPaF+4g+WzrReZuufL4fVvOUd7ZLvbnO8adiqWiFh1Wy+auu9lHF6GWBgJrHXALAs2Q3dx4ajFQMST8IK5+3LuxvI2lH89JpPWIi3b37klRnFIFWcgAeUVS/dcDsM0XM5hMbUG+WGZ0EEVq6Xs7Ay4WO0+Xa9jjPDYm1Pz8fpiM2l2U4OoyZUUGGyxufv8ej5WCTRrXydl7gkVk1Qnyhh98Om5TH9ul+smIlTW9oB7/UFEC32XEWVsKsWYW5edUfJkhLitV74NKTZ4byEPbRrjMsrz2S0rKKVVv0sJ27i0pnTXbggmkmqdE2eL8dGqtzEhWevwWNqFzHOel1aPjREkXfE2J8bWIHlecCYHFMOKBcFj5vA49RpUjttXua3QXEUwNhs1x7U0QOenT9M0THM+a1JxY+c/mJ8fxbTCbU6quaHY89xiZ3FDM3Lybf3Am5QU8uwV7tQRgNmz1VMLA+Wk+UG3EYnb7H2hVk8a/0qVcluWHnSTj8SKVRMulA0VhGqdgSmyjXBWukmHYyKV4/3Q9X1hjVzrsuxqzoybSa3hkPiseVk0roO0EQdkcU2Z6Ok/\", BinaryEncoding.Base64), Compression.Deflate),",
+                "    Rows = Csv.Document(Raw, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"channel\", type text}, {\"stage\", type text}, {\"cases\", type number}, {\"prior\", type number}, {\"difference\", type number}, {\"starts\", type number}, {\"step_rate\", type number}, {\"overall\", type number}}, \"en-NZ\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
